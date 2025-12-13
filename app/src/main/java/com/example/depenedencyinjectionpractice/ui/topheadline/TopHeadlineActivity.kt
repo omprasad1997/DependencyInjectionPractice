@@ -9,20 +9,19 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.depenedencyinjectionpractice.NewsApplication
 import com.example.depenedencyinjectionpractice.data.model.Article
 import com.example.depenedencyinjectionpractice.databinding.ActivityTopHeadlineBinding
-import com.example.depenedencyinjectionpractice.di.component.DaggerActivityComponent
-import com.example.depenedencyinjectionpractice.di.module.ActivityModule
 import com.example.depenedencyinjectionpractice.ui.base.UiState
 import com.example.newsappselfpractice.ui.topheadline.TopHeadlineAdapter
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import androidx.activity.viewModels
 
+@AndroidEntryPoint
 class TopHeadlineActivity : AppCompatActivity() {
 
-    @Inject
-    lateinit var newsListViewModel : TopHeadlineViewModel
+    private val newsListViewModel : TopHeadlineViewModel by viewModels()
 
     @Inject
     lateinit var adapter: TopHeadlineAdapter
@@ -30,7 +29,6 @@ class TopHeadlineActivity : AppCompatActivity() {
     lateinit var binding: ActivityTopHeadlineBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        injectDependencies()
         super.onCreate(savedInstanceState)
         binding = ActivityTopHeadlineBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -84,9 +82,9 @@ class TopHeadlineActivity : AppCompatActivity() {
     }
 
 
-    private fun injectDependencies() {
-        DaggerActivityComponent.builder()
-            .applicationComponent((application as NewsApplication).applicationComponent)
-            .activityModule(ActivityModule(this)).build().inject(this)
-    }
+//    private fun injectDependencies() {
+//        DaggerActivityComponent.builder()
+//            .applicationComponent((application as NewsApplication).applicationComponent)
+//            .activityModule(ActivityModule(this)).build().inject(this)
+//    }
 }

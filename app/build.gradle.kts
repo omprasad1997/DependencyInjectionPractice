@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp) // Use KSP instead of kapt
+    alias(libs.plugins.hilt.android)
 }
 
 android {
@@ -53,6 +54,12 @@ dependencies {
     // Dagger dependencies
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
+
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+
+    implementation(libs.androidx.activity.ktx)
+
     implementation(libs.viewmodel.ktx)
     implementation(libs.runtime.ktx)
 //    implementation(libs.android.arch.lifecycle)

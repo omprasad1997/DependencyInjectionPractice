@@ -1,24 +1,24 @@
 package com.example.depenedencyinjectionpractice.di.module
 
-import android.content.Context
-import com.example.depenedencyinjectionpractice.NewsApplication
 import com.example.depenedencyinjectionpractice.data.api.NetworkService
-import com.example.depenedencyinjectionpractice.di.ApplicationContext
 import com.example.depenedencyinjectionpractice.di.BaseUrl
 import dagger.Module
 import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
 
+@InstallIn(SingletonComponent::class)
 @Module
-class ApplicationModule(private val application: NewsApplication) {
+class ApplicationModule {
 
-    @ApplicationContext
-    @Provides
-    fun provideContext() : Context {
-        return application
-    }
+//    @ApplicationContext
+//    @Provides
+//    fun provideContext() : Context {
+//        return application
+//    }
 
     @BaseUrl
     @Provides
