@@ -3,7 +3,7 @@ package com.example.depenedencyinjectionpractice.chezzycode
 import javax.inject.Inject
 
 class UserRegistrationService @Inject constructor(private val repository: UserRepository,
-                              private val notificationService: NotificationService) {
+                              @MessageQualifier private val notificationService: NotificationService) {
 
     fun registerUser(email : String, password : String){
         repository.saveUser(email, password)

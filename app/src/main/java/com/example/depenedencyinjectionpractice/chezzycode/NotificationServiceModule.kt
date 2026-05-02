@@ -4,14 +4,22 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Named
 
 
 @Module
 @InstallIn(SingletonComponent::class)
 class NotificationServiceModule {
 
+    @MessageQualifier
     @Provides
-    fun getNotificationService() : NotificationService{
+    fun getMessageService() : NotificationService{
         return MessageService()
+    }
+
+    @Named("email")
+    @Provides
+    fun getEmailService() : NotificationService{
+        return EmailService()
     }
 }
